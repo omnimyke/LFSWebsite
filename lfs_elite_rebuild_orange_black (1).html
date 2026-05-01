@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Labour Force Solutions | Skilled Labour & Workforce Support</title>
+  <meta name="description" content="Labour Force Solutions provides reliable union and non-union labour support for construction, roads, high-rise, ICI, industrial, commercial, and maintenance projects across Ontario." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --black:#080a0d;
+      --black2:#0e1216;
+      --charcoal:#141a20;
+      --steel:#1d252d;
+      --steel2:#26313a;
+      --orange:#e86f1c;
+      --orange2:#f5a04b;
+      --orangeDark:#9f420b;
+      --white:#f4f1eb;
+      --soft:#ddd7cd;
+      --muted:#9ba3aa;
+      --line:rgba(255,255,255,.075);
+      --line2:rgba(232,111,28,.30);
+      --shadow:0 30px 90px rgba(0,0,0,.46);
+      --radius:24px;
+      --radiusLg:34px;
+      --max:1180px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:transparent;color:var(--white);line-height:1.6;overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    button,input,textarea,select{font-family:inherit}
+
+    .bg{position:fixed;inset:0;z-index:-3;overflow:hidden;background:#080a0d}
+    .bg:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+  filter:brightness(.72) contrast(1.04);
+  transform:scale(1.02);
+}
+    .bg:after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(0,0,0,0) 35%, rgba(0,0,0,.66) 100%),
+        linear-gradient(rgba(8,10,13,.52), rgba(8,10,13,.82));
+    }
+    .grid{position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.78),transparent 82%);opacity:.75}
+    .container{width:min(var(--max),calc(100% - 36px));margin:auto}
+
+    header{position:sticky;top:0;z-index:50;background:rgba(8,10,13,.92);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}
+    .nav{min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:auto}
+.lfs-mini{
+  font-weight:900;
+  font-size:1rem;
+  letter-spacing:.15em;
+  color:var(--orange);
+  padding:6px 8px;
+  border-right:1px solid rgba(255,255,255,.15);
+}
+    .brand img{height:60px;width:auto;display:block;object-fit:contain}
+    .brand-wordmark{display:flex;flex-direction:column;line-height:1}
+    .brand-wordmark strong{font-weight:900;font-size:.95rem;letter-spacing:.18em;color:#fff;text-transform:uppercase}
+    .brand-wordmark span{font-size:.6rem;letter-spacing:.28em;color:var(--orange);margin-top:6px;text-transform:uppercase}
+
+    .navlinks{display:flex;align-items:center;gap:26px;color:#d0d4d6;font-size:.9rem;font-weight:700}
+    .navlinks a{opacity:.85;transition:.2s}
+    .navlinks a:hover,.navlinks a:focus-visible{opacity:1;color:var(--orange)}
+
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid transparent;font-weight:950;cursor:pointer;transition:.25s;white-space:nowrap}
+    .btn-primary{background:linear-gradient(135deg,var(--orange),var(--orangeDark));color:#120904;box-shadow:0 16px 36px rgba(232,111,28,.24)}
+    .btn-primary:hover,.btn-primary:focus-visible{transform:translateY(-2px);box-shadow:0 22px 55px rgba(232,111,28,.34)}
+    .btn-secondary{background:rgba(255,255,255,.025);border-color:rgba(255,255,255,.12);color:#f4f1eb}
+    .btn-secondary:hover,.btn-secondary:focus-visible{background:rgba(255,255,255,.07);border-color:rgba(232,111,28,.26);transform:translateY(-2px)}
+    .menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:12px;padding:10px 12px;font-weight:900}
+
+    .hero{padding:0}
+    .hero-shell{position:relative;height:90vh;min-height:680px;overflow:hidden}
+    .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.75) contrast(1.05)}
+    .hero-bg.is-hidden{display:none}
+    .hero-fallback{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg, rgba(8,10,13,.88) 0%, rgba(8,10,13,.58) 42%, rgba(8,10,13,.18) 100%)}
+    .hero-glow{position:absolute;inset:0;background:radial-gradient(circle at 72% 30%, rgba(232,111,28,.15), transparent 58%)}
+    .hero-content{position:relative;z-index:2;height:100%;display:flex;align-items:center}
+    .light-sweep{position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg, transparent 0%, rgba(255,255,255,.06) 50%, transparent 100%);opacity:.18;mix-blend-mode:overlay;animation:lightSweep 7s linear infinite}
+    .hero-copy{max-width:700px}
+    .hero-badge{background:var(--orange);display:inline-block;padding:10px 18px;border-radius:999px;font-weight:900;margin-bottom:20px;color:#000;letter-spacing:.04em}
+    h1{font-size:clamp(3rem,6vw,5rem);line-height:1;letter-spacing:-.055em;max-width:850px;margin-bottom:24px;color:#f4f1eb}
+    .accent{color:var(--orange)}
+    .lead{font-size:clamp(1.07rem,2vw,1.25rem);color:#c8cdd1;max-width:700px;margin-bottom:30px}
+    .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px;margin-bottom:34px}
+    .stats-bar{position:absolute;bottom:0;width:100%;background:#0b0f13;border-top:1px solid rgba(255,255,255,.08);z-index:3}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:20px 0;text-align:center}
+    .stat-number{color:var(--orange);font-weight:900;font-size:1.6rem}
+    .stat-label{color:#c8cdd1}
+
+    @keyframes lightSweep{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+    section{padding:82px 0}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:9px 14px;border:1px solid rgba(232,111,28,.30);background:rgba(232,111,28,.075);color:#f8b56a;border-radius:999px;font-size:.78rem;font-weight:950;text-transform:uppercase;letter-spacing:.1em;margin-bottom:22px}
+    .eyebrow i{width:9px;height:9px;background:var(--orange);border-radius:50%;box-shadow:0 0 14px rgba(232,111,28,.42)}
+    .sectionHead{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:34px}
+    .sectionHead h2{font-size:clamp(2.1rem,4.2vw,4rem);line-height:1;letter-spacing:-.06em;max-width:790px;color:#f4f1eb}
+    .sectionHead p{max-width:480px;color:#c8cdd1}
+
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{position:relative;padding:28px;border-radius:var(--radius);background:linear-gradient(145deg,rgba(255,255,255,.04),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.075);overflow:hidden;transition:.25s}
+    .card:hover{transform:translateY(-5px);border-color:rgba(232,111,28,.30);box-shadow:0 22px 55px rgba(0,0,0,.26)}
+    .icon{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:rgba(232,111,28,.10);color:var(--orange);font-weight:950;margin-bottom:18px}
+    .card h3{font-size:1.25rem;letter-spacing:-.03em;margin-bottom:10px}
+    .card p{color:#c6ccd0;font-size:.98rem}
+
+    .overview,.why{position:relative;z-index:0;background:transparent;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07)}
+/* removed per-section static backgrounds */
+    .overviewGrid{display:grid;grid-template-columns:.85fr 1.15fr;gap:28px;align-items:stretch}
+    .photo{min-height:530px;border-radius:var(--radiusLg);border:1px solid var(--line);background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.75)),url('https://images.unsplash.com/photo-1503387762-592deb58ef4e') center/cover;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .photoBadge{position:absolute;left:22px;right:22px;bottom:22px;background:rgba(8,10,13,.76);border:1px solid rgba(255,255,255,.105);border-radius:22px;padding:22px;backdrop-filter:blur(14px)}
+    .photoBadge strong{display:block;color:var(--orange);font-size:1.6rem}
+    .copyBox{padding:34px;border-radius:var(--radiusLg);background:linear-gradient(145deg,rgba(255,255,255,.04),rgba(255,255,255,.014));border:1px solid rgba(255,255,255,.075)}
+    .copyBox h2{font-size:clamp(2.3rem,4.3vw,4.1rem);line-height:1;letter-spacing:-.065em;margin-bottom:22px;color:#f4f1eb}
+    .copyBox p{color:#c8cdd1;margin-bottom:16px;font-size:1.04rem}
+    .checks{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:26px}
+    .check{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.022);border:1px solid rgba(255,255,255,.075);padding:14px;border-radius:16px;color:#efefef;font-weight:800}
+    .check:before{content:"✓";color:var(--orange);font-weight:950}
+
+    .process{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:step}
+    .step{counter-increment:step;padding:24px;border-radius:24px;border:1px solid rgba(255,255,255,.075);background:rgba(255,255,255,.022)}
+    .step:before{content:"0" counter(step);display:inline-flex;color:#120904;background:var(--orange);padding:7px 10px;border-radius:999px;font-weight:950;margin-bottom:18px}
+    .step h3{margin-bottom:9px;letter-spacing:-.03em}
+    .step p{color:#c6ccd0;font-size:.95rem}
+
+    .cta{padding:0}
+    .ctaBox{border-radius:36px;border:1px solid rgba(232,111,28,.24);padding:clamp(30px,6vw,64px);background:radial-gradient(circle at 12% 20%,rgba(232,111,28,.14),transparent 28%),linear-gradient(135deg,rgba(255,255,255,.04),rgba(255,255,255,.014));display:grid;grid-template-columns:1fr auto;gap:26px;align-items:center;box-shadow:var(--shadow)}
+    .ctaBox h2{font-size:clamp(2rem,4vw,4rem);letter-spacing:-.06em;line-height:1;color:#f4f1eb}
+    .ctaBox p{color:#d6d6d6;max-width:720px;margin-top:14px}
+
+    .contact{background:#0b0f13;border-top:1px solid var(--line)}
+    .simpleContact{max-width:760px;margin:0 auto;text-align:left}
+    .simpleContact h2{font-size:clamp(2.4rem,5vw,4.7rem);line-height:1;letter-spacing:.04em;text-transform:uppercase;margin-bottom:34px;color:#f4f1eb}
+    .simpleContact>p{color:#c8cdd1;font-size:1.16rem;max-width:680px;margin-bottom:38px}
+    .simpleContactInfo h3{font-size:1.55rem;letter-spacing:-.03em;margin:28px 0 12px}
+    .simpleContactInfo p{color:#aeb6bc;font-size:1.05rem;margin-bottom:18px}
+    .phoneList{display:grid;gap:8px;margin:22px 0 34px}
+    .phoneList span{font-size:1.2rem;font-weight:850;color:#f4f1eb}
+
+    footer{padding:34px 0;border-top:1px solid var(--line);color:#aeb6bc}
+    .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+    .reveal{opacity:0;transform:translateY(24px);transition:.7s}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+
+    @media(max-width:980px){
+      .navlinks{display:none}
+      .menu{display:block}
+      .navlinks.open{position:absolute;left:18px;right:18px;top:90px;display:grid;gap:0;padding:16px;border-radius:20px;background:rgba(0,0,0,.97);border:1px solid var(--line)}
+      .navlinks.open a{padding:13px 8px;border-bottom:1px solid rgba(255,255,255,.08)}
+      .overviewGrid{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr 1fr}
+      .process{grid-template-columns:1fr 1fr}
+      .ctaBox{grid-template-columns:1fr}
+      .stats-grid{grid-template-columns:repeat(2,1fr)}
+    }
+
+    @media(max-width:640px){
+      .brand img{height:44px}
+      .brand-wordmark{display:none}
+      h1{font-size:3.35rem}
+      .hero-shell{min-height:760px}
+      .proof,.cards,.process,.checks,.stats-grid{grid-template-columns:1fr}
+      .sectionHead{display:block}
+      .sectionHead p{margin-top:14px}
+      section{padding:62px 0}
+      .nav .btn{display:none}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg"></div>
+  <div class="grid"></div>
+
+  <header>
+    <div class="container nav">
+      <a href="#home" class="brand" aria-label="Labour Force Solutions home">
+        <div class="lfs-mini">LFS</div>
+        <div class="brand-wordmark">
+          <strong>Labour Force Solutions</strong>
+          <span>Ontario • Union & Non-Union</span>
+        </div>
+      </a>
+
+      <nav class="navlinks" id="navLinks" aria-label="Primary navigation">
+        <a href="#overview">Overview</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="btn btn-primary" href="#contact" style="height:44px;padding:0 18px;font-size:.82rem;">Contact</a>
+      <button class="menu" id="menu" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-shell">
+        <div class="hero-fallback"></div>
+        <img class="hero-bg" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=80" alt="Construction site" onerror="this.classList.add('is-hidden')">
+        <div class="hero-overlay"></div>
+        <div class="hero-glow"></div>
+
+        <div class="container hero-content">
+          <div class="light-sweep"></div>
+          <div class="hero-copy">
+            <div class="hero-badge">LFS • Site‑Ready Crews</div>
+            <h1>Building Ontario <br><span class="accent">Stronger</span> Together.</h1>
+            <p class="lead">Skilled, dependable, safety-focused labour across Ontario - union and non-union.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="#contact">Request Labour</a>
+              <a class="btn btn-secondary" href="#services">Our Services</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-bar">
+  <div class="container stats-grid">
+    <div>
+      <div class="stat-number">Ontario Wide</div>
+      <div class="stat-label">Service Coverage</div>
+    </div>
+    <div>
+      <div class="stat-number">10</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div>
+      <div class="stat-number">Union</div>
+      <div class="stat-label">Non-Union</div>
+    </div>
+    <div>
+      <div class="stat-number">500+</div>
+      <div class="stat-label">Skilled Workers</div>
+    </div>
+  </div>
+</div>
+    
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="overview" id="overview">
+      <div class="container overviewGrid">
+        <div class="photo reveal">
+          <div class="photoBadge"><strong>Built for contractors.</strong><span>Reliable labour support for demanding schedules, changing scopes, and active jobsites.</span></div>
+        </div>
+        <div class="copyBox reveal">
+          <div class="eyebrow"><i></i> Overview</div>
+          <h2>Workforce support that feels like an extension of your team.</h2>
+          <p>Labour Force Solutions was built to support contractors and businesses that need dependable manpower without unnecessary delays, confusion, or unreliable attendance.</p>
+          <p>We provide flexible labour solutions across Ontario for construction, high-rise, roadwork, ICI, industrial, commercial, maintenance, and property service environments.</p>
+          <p>Our focus is simple: understand what the project needs, provide the right people, and help clients keep their work moving safely, professionally, and efficiently.</p>
+          <div class="checks">
+            <div class="check">Union and non-union workforce options</div>
+            <div class="check">Labourers, operators, electricians, plumbers, and skilled trades support</div>
+            <div class="check">Short-term, long-term, and project-based labour support</div>
+            <div class="check">Responsive contractor-focused communication</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="sectionHead reveal">
+          <h2>Services We Provide</h2>
+          <p>Labour Force Solutions delivers reliable, project-ready workforce support across construction, civil, and industrial sectors.</p>
+        </div>
+        <div class="cards">
+          <article class="card reveal"><div class="icon">01</div><h3>General Labourers</h3><p>Reliable general labourers and skilled labour support for active construction sites, restoration work, demolition support, cleanup, material handling, and daily site needs.</p></article>
+          <article class="card reveal"><div class="icon">02</div><h3>Milling & Paving</h3><p>Labour support for milling, asphalt paving, road resurfacing, grading, and municipal roadway construction projects.</p></article>
+          <article class="card reveal"><div class="icon">03</div><h3>High-Rise & ICI</h3><p>Workforce support for high-rise construction, commercial buildings, institutional work, industrial facilities, project cleanup, staging, and trade assistance.</p></article>
+          <article class="card reveal"><div class="icon">04</div><h3>Heavy Machine Operators</h3><p>Experienced heavy machine operators for excavators, loaders, and other construction equipment, supporting efficient and safe site operations.</p></article>
+          <article class="card reveal"><div class="icon">05</div><h3>Concrete & Landscaping</h3><p>Labour support for concrete work, curb and gutter, sidewalks, and landscaping services across municipal and civil projects.</p></article>
+          <article class="card reveal"><div class="icon">06</div><h3>Custom Crew Requests</h3><p>Project-specific labour solutions based on schedule, scope, trade requirements, site conditions, and the level of support required by the contractor or property team.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="overview">
+      <div class="container">
+        <div class="sectionHead reveal">
+          <h2>A simple process that saves time.</h2>
+          <p>Tell us what you need and we help coordinate the right labour solution for your project.</p>
+        </div>
+        <div class="process">
+          <div class="step reveal"><h3>Send the request</h3><p>Share the project location, scope, worker type, schedule, and required start date.</p></div>
+          <div class="step reveal"><h3>We review the need</h3><p>We clarify the manpower requirement and identify the best labour approach for the work.</p></div>
+          <div class="step reveal"><h3>Crews are coordinated</h3><p>We help arrange the appropriate workers based on the project demand and site requirements.</p></div>
+          <div class="step reveal"><h3>Work keeps moving</h3><p>Your team gets the workforce support needed to maintain progress and reduce manpower gaps.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <div class="ctaBox reveal">
+          <div>
+            <h2>Need labour for an active project?</h2>
+            <p>Contact Labour Force Solutions directly and speak with our team about your manpower needs, project location, schedule, and crew requirements.</p>
+          </div>
+          <a class="btn btn-primary" href="#contact">Go to Contact Page</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container simpleContact reveal">
+        <div class="eyebrow"><i></i> Contact Us</div>
+        <h2>Contact Us</h2>
+        <p>We stay in constant communication with our customers until the job is done. To request labour, ask a question, or discuss a special project need, contact us directly.</p>
+        <div class="simpleContactInfo">
+          <h3>Labour Force Solutions</h3>
+          <p>Ontario, Canada</p>
+          <div class="phoneList">
+            <span>(647) 646-1228</span>
+            <span>(289) 231-7218</span>
+          </div>
+          <h3>Hours</h3>
+          <p>Open daily&nbsp; <strong>08:00 am – 06:00 pm</strong></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <p>© <span id="year"></span> Labour Force Solutions. All rights reserved.</p>
+      <p>Reliable labour. Ready crews. Real results.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      // Removed dynamic background system — single consistent construction background only
+      const menu = document.getElementById('menu');
+      const nav = document.getElementById('navLinks');
+      const year = document.getElementById('year');
+
+      console.assert(nav, 'Test: navLinks exists');
+      console.assert(document.querySelectorAll('.reveal').length > 0, 'Test: reveal elements exist');
+      console.assert(year, 'Test: year element exists');
+      console.assert(!window.sectionBackgrounds, 'Test: removed unused sectionBackgrounds global');
+
+      if (menu && nav) {
+        menu.addEventListener('click', () => nav.classList.toggle('open'));
+        document.querySelectorAll('.navlinks a').forEach(a => {
+          a.addEventListener('click', () => nav.classList.remove('open'));
+        });
+      }
+
+      if (year) year.textContent = new Date().getFullYear();
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+          });
+        }, { threshold: .12 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+      } else {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+      }
+    });
+  </script>
+</body>
+</html>
